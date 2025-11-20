@@ -69,7 +69,7 @@ console.log(result);
 
 ## License
 
-CC-BY-4.0
+MIT
 
 ## Repository
 
