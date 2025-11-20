@@ -1,0 +1,62 @@
+name: Validate Guide Content
+
+on:
+  # Uncomment triggers based on your workflow:
+
+  # Validate on every push
+  # push:
+  #   branches: [ main, develop ]
+
+  # Validate on pull requests
+  pull_request:
+    branches: [ main ]
+
+  # Allow manual validation
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install validator
+        run: npm install -g @lernos/validate-guide
+
+      - name: Validate guide structure and content
+        run: |
+          npx @lernos/validate-guide \
+            --check-external \
+            --continue-on-error \
+            --json > validation-report.json
+
+      - name: Display validation results
+        if: always()
+        run: npx @lernos/validate-guide
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-report
+          path: validation-report.json
+
+      - name: Check validation status
+        run: |
+          if [ $? -eq 2 ]; then
+            echo "❌ Validation failed with errors"
+            exit 1
+          elif [ $? -eq 1 ]; then
+            echo "⚠️  Validation passed with warnings"
+            exit 0
+          else
+            echo "✅ Validation passed"
+            exit 0
+          fi
