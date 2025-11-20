@@ -40,7 +40,7 @@ export async function validateStructure(guidePath) {
   }
 
   // Validate against JSON schema
-  const ajv = new Ajv({ allErrors: true });
+  const ajv = new Ajv({ allErrors: true, strict: false });
   const validate = ajv.compile(guideSchema);
   const valid = validate(guideData);
 

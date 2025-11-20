@@ -39,7 +39,7 @@ export const guideSchema = {
       type: 'object',
       properties: {
         name: { type: 'string' },
-        email: { type: 'string', format: 'email' }
+        email: { type: 'string' }
       }
     },
     category: {
@@ -64,12 +64,11 @@ export const guideSchema = {
       description: 'Default language (ISO 639-1 code)'
     },
     license: {
-      type: 'string',
+      type: ['string', 'null'],
       description: 'Content license (e.g., CC BY 4.0)'
     },
     repository: {
-      type: 'string',
-      format: 'uri',
+      type: ['string', 'null'],
       description: 'Source code repository URL'
     },
     published: {
